@@ -15,6 +15,7 @@ export const wedding = {
   },
   reception: '6–9 p.m.',
   registryUrl: 'https://www.amazon.com/wedding/guest-view/2Y6ZI55W54IPD',
+  invitationRequestUrl: 'https://ineedyouraddress.com/ellie-ben',
   venmoUrl: 'https://venmo.com/elliemiller02',
   venmoHandle: '@elliemiller02',
 }

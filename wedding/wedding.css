@@ -74,7 +74,7 @@ em { font-weight: 400; }
 .family-divider::before, .family-divider::after { width: 2rem; height: 1px; content: ''; background: #b9c3b1; }
 .invitation-close { font-size: 1.25rem; line-height: 1.5; }
 .hero-link { margin-top: 1.8rem; }
-.hero-bottom { display: flex; align-items: center; gap: 1.5rem; margin-top: 4rem; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.hero-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 4rem; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
 .hero-bottom-rule { width: 3rem; height: 1px; background: #83917b; }
 .hero-garden { position: absolute; z-index: 0; top: 6rem; right: 0; bottom: 0; width: 52%; max-width: 54rem; }
 .hero-photo-frame { position: absolute; top: 7%; left: 12%; width: 76%; height: 81%; overflow: hidden; border-radius: 48% 48% 2px 2px; transform: translate3d(0, var(--hero-shift, 0px), 0); }

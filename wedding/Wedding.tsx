@@ -49,6 +49,7 @@ export default function Wedding() {
             </div>
             <div className="hero-bottom">
               <a className="text-link hero-link" href="#celebration">Reception details <span aria-hidden="true">↓</span></a>
+              <a className="text-link hero-link" href={wedding.invitationRequestUrl} target="_blank" rel="noopener noreferrer">Request a physical invitation <span aria-hidden="true">↗</span><span className="visually-hidden">(opens in a new tab)</span></a>
             </div>
           </div>
         </section>

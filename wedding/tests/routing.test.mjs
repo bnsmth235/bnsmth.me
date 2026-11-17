@@ -54,6 +54,8 @@ test('the wedding renders its details and working section links without browser 
   assert.match(html, /6–9 p.m./)
   assert.match(html, /href="https:\/\/www.amazon.com\/wedding\/guest-view\/2Y6ZI55W54IPD"/)
   assert.match(html, /href="https:\/\/venmo.com\/elliemiller02"/)
+  assert.match(html, /href="https:\/\/ineedyouraddress.com\/ellie-ben"/)
+  assert.match(html, /Request a physical invitation/)
   assert.match(html, /Derek and Laura Miller/)
   assert.match(html, /Matt and Patti Smith/)
   assert.equal([...html.matchAll(/class="photo-thumbnail"/g)].length, 18)
