@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#faf8f1" />
+  <g fill="#344b3b" font-family="Georgia, 'Times New Roman', serif">
+    <text x="4" y="45" font-size="36">B</text>
+    <text x="25" y="44" font-size="25" font-style="italic">&amp;</text>
+    <text x="41" y="45" font-size="36">E</text>
+  </g>
+</svg>
