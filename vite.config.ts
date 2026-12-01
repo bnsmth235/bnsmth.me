@@ -11,6 +11,8 @@ export default defineConfig({
       input: {
         portfolio: 'index.html',
         wedding: 'wedding/index.html',
+        photography: 'photography/index.html',
+        photographyCurator: 'photography/curator/index.html',
       },
     },
   },
@@ -18,12 +20,13 @@ export default defineConfig({
     react(),
     tailwindcss(),
     {
-      name: 'wedding-directory-redirect',
+      name: 'directory-redirect',
       configureServer(server) {
         server.middlewares.use((request, response, next) => {
           const url = request.originalUrl ?? ''
-          if (url === '/wedding' || url.startsWith('/wedding?')) {
-            response.writeHead(308, { Location: url.replace('/wedding', '/wedding/') })
+          const [path] = url.split('?')
+          if (['/wedding', '/photography', '/photography/curator'].includes(path)) {
+            response.writeHead(308, { Location: `${path}/${url.slice(path.length)}` })
             response.end()
             return
           }

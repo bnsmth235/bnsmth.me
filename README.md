@@ -37,7 +37,7 @@ npm run build
 ```
 
 The production build output is written to `bnsmth.me/dist`, including the portfolio
-at `/` and the wedding invitation at `/wedding/`.
+at `/`, the wedding invitation at `/wedding/`, and the gallery at `/photography/`.
 
 ## Preview the production build
 
@@ -53,6 +53,8 @@ npm run preview
 - `npm run lint` runs ESLint.
 - `npm run test:wedding` checks wedding routing, indexing metadata, photo ordering,
   captions, and navigation.
+- `npm run test:photography` checks gallery routing, owner authentication, uploads,
+  and publishing. Use an up-to-date Node 22 or newer for these tests.
 - `npm run photos:wedding` prepares optimized static wedding photos.
 
 ## Wedding invitation
@@ -105,6 +107,46 @@ rewrite is needed for the wedding page. Check both URLs and refresh behavior on 
 Pages preview after deployment.
 
 Keep each asset below Cloudflare Pages’ 25 MiB limit. On the Free plan, the entire
-site must also remain within 20,000 files. The invitation requests no search
-indexing and is absent from portfolio navigation, but the page and photos are
-publicly accessible to anyone with their URLs.
+site must also remain within 20,000 files.
+
+## Search indexing
+
+`bnsmth.me/public/robots.txt` points to the root sitemap. The sitemap lists the
+canonical URLs for the portfolio, photography gallery, and wedding invitation.
+
+## Photography
+
+The public gallery is at `/photography/`. It loads 18 entries per batch and
+uses responsive WebP thumbnails for stills. GIFs play in the grid as they come
+into view, and the browser can reuse cached image data after revalidation.
+GIF uploads accept up to 12 MiB and 2,560 pixels on the longest side. Available
+camera, lens, exposure, film stock, and capture date tags fill editable fields.
+A private R2 bucket stores the images and D1 stores the gallery records. Keep
+both bindings pointed to the same resources across deployments to retain the
+archive. Uploads require the owner's Cloudflare Access identity.
+
+### Cloudflare setup
+
+1. Keep the existing Pages build command and output directory. Use a Git-connected
+   deployment or Wrangler from the repository root so Cloudflare picks up the
+   root `functions/` directory. Vite by itself serves the UI shells for local
+   development. Cloudflare runs their API.
+2. Create a D1 database named `photography` and a private R2 bucket named
+   `photography-images`. Leave both the R2 development URL and public custom
+   domains disabled. In the Pages project, bind the database as `PHOTOGRAPHY_DB`
+   and the bucket as `PHOTOGRAPHY_IMAGES`. Initialize the database once from the
+   repository root:
+
+   ```sh
+   npx wrangler d1 execute photography --remote --file=photography/migrations/0001_photos.sql
+   npx wrangler d1 execute photography --remote --file=photography/migrations/0002_photo_image_format.sql
+   ```
+
+   For an existing database, apply only `0002_photo_image_format.sql` once before
+   deploying GIF support. Existing photo records keep their WebP URLs.
+
+For a Workers deployment, use `wrangler.photography.example.toml` as a starting
+point, replace the database ID, and keep the same Cloudflare resource bindings.
+
+[Pages bindings](https://developers.cloudflare.com/pages/functions/bindings/) ·
+[Workers asset routing](https://developers.cloudflare.com/workers/static-assets/binding/)

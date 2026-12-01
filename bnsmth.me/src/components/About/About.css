@@ -9,14 +9,17 @@
 }
 
 .cards-container {
-  display: flex;
-  justify-content: space-around;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 76vw;
+  margin-inline: auto;
   margin-top: 50px;
   position: relative;
 }
 
 .card {
-  width: 18vw;
+  min-height: 15rem;
   height: 35vh;
   perspective: 1000px;
   position: relative;
@@ -41,6 +44,18 @@
   justify-content: flex-end;
   overflow: hidden; /* Ensure content does not overflow */
   position: absolute;
+}
+
+button.card-front {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  font: inherit;
+}
+
+button.card-front:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
 }
 
 .card-front img {
@@ -84,26 +99,63 @@
   position: absolute;
   top: 0;
   left: 0;
-  filter: blur(5px) grayscale(70%);
+  filter: brightness(50%);
   z-index: 1;
   border-radius: 30px; /* Ensure the image follows the same borders */
 }
 
-.card-back p {
+.card-linked img {
+  object-position: center 65%;
+}
+
+.card-linked .card-title {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 85%);
+}
+
+.card-back p, .card-back-link {
   position: relative;
   z-index: 2;
 }
 
-.card:hover .card-front {
+.card-back-link {
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  color: white;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.card-back-link:focus-visible {
+  outline: 2px solid white;
+  border-radius: 0.25rem;
+}
+
+.card:not(.card-linked):hover .card-front,
+.card-linked:has(.card-back-link:focus) .card-front {
   transform: rotateY(180deg);
 }
 
-.card:hover .card-back {
+.card:not(.card-linked):hover .card-back,
+.card-linked:has(.card-back-link:focus) .card-back {
   transform: rotateY(0deg);
 }
 
+@media (hover: hover) {
+  .card-linked:hover .card-front { transform: rotateY(180deg); }
+  .card-linked:hover .card-back { transform: rotateY(0deg); }
+}
+
 .card p {
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
     margin: 0;
     text-align: center;
+}
+
+@media (max-width: 57rem) {
+  .cards-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-front, .card-back { transition: none; }
 }

@@ -5,6 +5,7 @@ import Card from "../Misc/Card"; // Import the reusable Card component
 import workcard from "../../assets/work-card.png"; // Import the image for the work card
 import musiccard from "../../assets/music-card.png"; // Import the image for the music card
 import outdoorscard from "../../assets/outdoors-card.png"; // Import the image for the outdoors card
+import photographycard from "../../assets/photography-card.webp";
 
 const About: React.FC = () => {
   return (
@@ -15,9 +16,9 @@ const About: React.FC = () => {
           <p className="text-base md:text-lg mb-4 urbanist-light">
             I'm a Software Engineer with experience in C#, Python, Django, and Java, specializing in web development, GUIs, OS and concurrency, and machine learning. I’ve led impactful projects, including developing a machine learning service for Conservice to automate data collection and improve efficiency.
             <br/><br/>
-            Outside of tech, I’ve held leadership roles as a 4-H State Ambassador, volunteered extensively, served a two-year mission in Washington, D.C., and was Head Teacher for four months in Nicaragua. A lifelong drummer and outdoor enthusiast, I spend my free time canyoneering, hiking, backpacking, and mountain biking—passions shaped by growing up in Utah.
+            Outside of tech, I love traveling, exploring art, and taking photos of the places I visit. I’m a lifelong drummer, and growing up in Utah got me into canyoneering, hiking, backpacking, and mountain biking. I’ve also served as a 4-H State Ambassador, spent two years on a mission in Washington, D.C., and spent four months as a head teacher in Nicaragua.
           </p>
-          <div className="cards-container nunito-sans-medium grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="cards-container nunito-sans-medium">
             <Card 
               frontImage={workcard} 
               title="Work" 
@@ -32,6 +33,12 @@ const About: React.FC = () => {
               frontImage={outdoorscard} 
               title="Outdoors" 
               backText="Outdoor enthusiast, spending free time canyoneering, hiking, backpacking, and mountain biking."
+            />
+            <Card
+              frontImage={photographycard}
+              title="Photography"
+              backText="Amateur photographer, capturing the beauty of the places I visit and the moments I experience."
+              backLink={{ href: "/photography/", label: "View the gallery" }}
             />
           </div>
         </div>
