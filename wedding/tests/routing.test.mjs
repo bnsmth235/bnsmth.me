@@ -35,7 +35,7 @@ test('the portfolio and invitation serve distinct HTML and indexing metadata', a
   assert.match(portfolio, /<title>Benjamin Smith Portfolio<\/title>/)
   assert.doesNotMatch(portfolio, /noindex/)
   assert.match(invitation, /Ben &amp; Ellie/)
-  assert.match(invitation, /name="robots" content="noindex, nofollow, noimageindex"/)
+  assert.doesNotMatch(invitation, /noindex|noimageindex/)
   assert.match(invitation, /src="\/wedding\/main.tsx"/)
   assert.match(invitation, /rel="icon" type="image\/svg\+xml" href="\/wedding\/assets\/favicon.svg"/)
   const icon = await fetch(`${origin}/wedding/assets/favicon.svg`)

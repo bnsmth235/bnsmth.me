@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/photography/api", "/photography/api/*", "/photography/curator", "/photography/curator/*"],
+  "exclude": []
+}

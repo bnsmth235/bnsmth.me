@@ -1,0 +1,20 @@
+name = "bnsmth-me"
+main = "photography/server/worker.ts"
+compatibility_date = "2025-05-01"
+workers_dev = false
+preview_urls = false
+
+[assets]
+directory = "bnsmth.me/dist"
+binding = "ASSETS"
+run_worker_first = ["/photography/api", "/photography/api/*", "/photography/curator", "/photography/curator/*"]
+
+[[d1_databases]]
+binding = "PHOTOGRAPHY_DB"
+database_name = "photography"
+database_id = "REPLACE_WITH_DATABASE_ID"
+migrations_dir = "photography/migrations"
+
+[[r2_buckets]]
+binding = "PHOTOGRAPHY_IMAGES"
+bucket_name = "photography-images"

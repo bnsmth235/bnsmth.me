@@ -1,21 +1,33 @@
-import React from "react";
+import React, { useRef } from "react";
 
 interface CardProps {
   frontImage: string;
   title: string;
   backText: string;
+  backLink?: { href: string; label: string };
 }
 
-const Card: React.FC<CardProps> = ({ frontImage, title, backText }) => {
+const Card: React.FC<CardProps> = ({ frontImage, title, backText, backLink }) => {
+  const linkRef = useRef<HTMLAnchorElement>(null);
+  const front = (
+    <>
+      <img src={frontImage} alt="" />
+      <span className="card-title">{title}</span>
+    </>
+  );
+
   return (
-    <div className="card">
-      <div className="card-front">
-        <img src={frontImage} alt={title} />
-        <div className="card-title">{title}</div>
-      </div>
+    <div className={backLink ? "card card-linked" : "card"}>
+      {backLink ? (
+        <button type="button" className="card-front" aria-label={`Show ${title.toLowerCase()} details`}
+          onClick={() => linkRef.current?.focus({ preventScroll: true })}>
+          {front}
+        </button>
+      ) : <div className="card-front">{front}</div>}
       <div className="card-back">
-        <img src={frontImage} alt={title} className="card-back-img" style={{ filter: "brightness(50%)" }} />
+        <img src={frontImage} alt="" className="card-back-img" />
         <p>{backText}</p>
+        {backLink && <a ref={linkRef} className="card-back-link" href={backLink.href}>{backLink.label}</a>}
       </div>
     </div>
   );

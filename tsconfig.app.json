@@ -23,5 +23,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["bnsmth.me/src", "wedding"]
+  "include": ["bnsmth.me/src", "wedding", "photography", "functions"]
 }
