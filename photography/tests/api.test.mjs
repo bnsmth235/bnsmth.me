@@ -103,7 +103,35 @@ test('curator and uploads require a genuine, unexpired owner token and a same-or
   }
   const id = crypto.randomUUID()
   assert.equal((await send(`${apiPath}/manage/photos/${id}`, upload(details(), { ...headers, Origin: 'https://example.org' }))).status, 403)
-  assert.equal((await send(`${apiPath}/manage/photos/${id}`, upload(details(), { ...headers, Origin: host }, Buffer.from('invalid image')))).status, 400)
+  const malformed = await send(`${apiPath}/manage/photos/${id}`, upload(details(), { ...headers, Origin: host }, Buffer.from('invalid image')))
+  assert.equal(malformed.status, 400)
+  assert.match((await malformed.json()).error, /full-size image/)
+})
+
+test('image parts parsed as text report a server configuration error', async (context) => {
+  const { send } = await fixture(context)
+  const form = new FormData()
+  form.set('details', JSON.stringify(details()))
+  form.set('full', 'file contents parsed as text')
+  const response = await send(`${apiPath}/manage/photos/${crypto.randomUUID()}`, {
+    method: 'PUT', body: form, headers: { Origin: host, 'Cf-Access-Jwt-Assertion': await assertion() },
+  })
+  assert.equal(response.status, 503)
+  assert.match((await response.json()).error, /parsed an image as text/)
+})
+
+test('browser-style WebP uploads can carry an ICC color profile', async (context) => {
+  const { send } = await fixture(context)
+  const webp = await sharp({ create: { width: 64, height: 48, channels: 3, background: '#685544' } })
+    .withIccProfile('srgb').webp().toBuffer()
+  assert.equal(webp.toString('ascii', 12, 16), 'VP8X')
+  const response = await send(`${apiPath}/manage/photos/${crypto.randomUUID()}`, upload(details(), {
+    Origin: host, 'Cf-Access-Jwt-Assertion': await assertion(),
+  }, webp))
+  assert.equal(response.status, 201, await response.clone().text())
+  const photo = await response.json()
+  assert.equal(photo.width, 64)
+  assert.equal(photo.height, 48)
 })
 
 test('an upload can be retried, edited, published, filtered, and unpublished with all variants kept private when drafted', async (context) => {
