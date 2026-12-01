@@ -162,8 +162,14 @@ async function uploadPhoto(request: Request, env: PhotographyEnv, id: string) {
     return problem('Invalid photo upload.', 400)
   }
   if (!data) return problem('Check the photo details. Publishing requires a title and image description.', 400)
-  const [full, thumb, small] = await Promise.all(variants.map((variant) => readImage(form.get(variant), variant)))
-  if (!full || !thumb || !small) return problem('Invalid photo or thumbnail.', 400)
+  const parts = variants.map((variant) => form.get(variant))
+  if (parts.some((part) => typeof part === 'string')) {
+    return problem('The upload server parsed an image as text. Enable FormData File support in Cloudflare Pages.', 503)
+  }
+  const [full, thumb, small] = await Promise.all(variants.map((variant, index) => readImage(parts[index], variant)))
+  if (!full) return problem('The full-size image is missing or invalid.', 400)
+  if (!thumb) return problem('The gallery thumbnail is missing or invalid.', 400)
+  if (!small) return problem('The small thumbnail is missing or invalid.', 400)
 
   const imageKey = crypto.randomUUID()
   const images = [full, thumb, small]

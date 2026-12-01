@@ -20,9 +20,12 @@ function webpSize(buffer: ArrayBuffer): Size | undefined {
       const dimensions = data.getUint32(21, true)
       return { width: (dimensions & 0x3fff) + 1, height: ((dimensions >>> 14) & 0x3fff) + 1 }
     }
-    case 'VP8X':
-      if (bytes[20] & 0x0e) return
-      return { width: (data.getUint32(23, true) & 0xffffff) + 1, height: (data.getUint32(26, true) & 0xffffff) + 1 }
+    case 'VP8X': {
+      if (data.getUint32(16, true) !== 10 || bytes[20] & 0x0e) return
+      const width = data.getUint16(24, true) + bytes[26] * 0x10000 + 1
+      const height = data.getUint16(27, true) + bytes[29] * 0x10000 + 1
+      return { width, height }
+    }
   }
 }
 
