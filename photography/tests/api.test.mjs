@@ -198,6 +198,47 @@ test('the public gallery returns at most 18 published photos in display order pe
   assert.equal((await send(`${apiPath}/photos?medium=other`)).status, 400)
 })
 
+test('numbered photos reserve their slots while a visit seed shuffles the rest across pages', async (context) => {
+  const { send, database } = await fixture(context)
+  const insert = database.prepare(`INSERT INTO photos (id, image_key, width, height, details, medium, position, published, created_at)
+    VALUES (?, ?, 32, 24, '{}', ?, ?, ?, ?)`)
+  function add(id, position = null, medium = 'film', published = 1, createdAt = '2025-01-01') {
+    insert.run(id, id, medium, position, published, createdAt)
+    return id
+  }
+  const shuffled = Array.from({ length: 18 }, (_, index) => add(`photo-${index}`))
+  const duplicate = add('older-third', 3)
+  const third = add('third', 3, 'film', 1, '2025-01-02')
+  const twentieth = add('twentieth', 20)
+  const outOfRange = add('future-slot', 99)
+  add('digital', 3, 'digital')
+  add('draft', 1, 'film', 0)
+
+  async function load(seed, offset = 0) {
+    const response = await send(`${apiPath}/photos?medium=film&seed=${seed}&offset=${offset}`)
+    assert.equal(response.status, 200)
+    return response.json()
+  }
+
+  const first = await load(42)
+  assert.equal(first.nextOffset, 18)
+  assert.deepEqual(first.counts, { film: 22, digital: 1, iphone: 0 })
+  assert.notEqual(first.photos[0].id, third)
+  assert.equal(first.photos[2].id, third)
+  const second = await load(42, first.nextOffset)
+  assert.equal(second.photos[1].id, twentieth)
+  assert.equal(second.nextOffset, null)
+  assert.deepEqual(new Set([...first.photos, ...second.photos].map((photo) => photo.id)),
+    new Set([...shuffled, duplicate, third, twentieth, outOfRange]))
+  assert.deepEqual(await load(42), first)
+  assert.deepEqual(await load(42, 18), second)
+
+  const otherVisit = await load(2026)
+  assert.equal(otherVisit.photos[2].id, third)
+  assert.notDeepEqual(otherVisit.photos.map((photo) => photo.id), first.photos.map((photo) => photo.id))
+  assert.equal((await send(`${apiPath}/photos?seed=-1`)).status, 400)
+})
+
 test('GIF uploads preserve animation and remove embedded comments and metadata from the served file', async (context) => {
   const { send } = await fixture(context)
   const headers = { Origin: host, 'Cf-Access-Jwt-Assertion': await assertion() }

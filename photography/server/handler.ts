@@ -124,25 +124,55 @@ async function readBody(request: Request, limit: number) {
   }
 }
 
+function orderGalleryPhotos(photos: Pick<PhotoRow, 'id' | 'position'>[], seed: number) {
+  const slots = Array<string | null>(photos.length).fill(null)
+  const unplaced: string[] = []
+  for (const { id, position } of photos) {
+    if (position !== null && slots[position - 1] === null) slots[position - 1] = id
+    else unplaced.push(id)
+  }
+  for (let index = unplaced.length - 1; index > 0; index--) {
+    // Advance the same random sequence for every page in this visit.
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    const swap = Math.floor(seed / 0x100000000 * (index + 1))
+    const photo = unplaced[index]
+    unplaced[index] = unplaced[swap]
+    unplaced[swap] = photo
+  }
+  return slots.map((id) => id ?? unplaced.pop()!)
+}
+
 async function listPublicPhotos(env: PhotographyEnv, query: URLSearchParams) {
   const medium = query.get('medium')
   const offset = Number(query.get('offset') ?? 0)
-  if ((medium !== null && !media.includes(medium as Medium)) || !Number.isSafeInteger(offset) || offset < 0) {
+  const seed = Number(query.get('seed') ?? 0)
+  if ((medium !== null && !media.includes(medium as Medium)) || !Number.isSafeInteger(offset) || offset < 0 ||
+    !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) {
     return problem('Invalid gallery filter.', 400)
   }
 
   const database = env.PHOTOGRAPHY_DB
-  const [page, totals] = await Promise.all([
-    database.prepare(`SELECT * FROM photos WHERE published = 1${medium ? ' AND medium = ?' : ''} ${orderBy} LIMIT ? OFFSET ?`)
-      .bind(...(medium ? [medium] : []), pageSize + 1, offset).all<PhotoRow>(),
+  const visible = `published = 1${medium ? ' AND medium = ?' : ''}`
+  const filter = medium ? [medium] : []
+  const [available, totals] = await Promise.all([
+    database.prepare(`SELECT id, position FROM photos WHERE ${visible} ${orderBy}`)
+      .bind(...filter).all<Pick<PhotoRow, 'id' | 'position'>>(),
     database.prepare('SELECT medium, COUNT(*) AS total FROM photos WHERE published = 1 GROUP BY medium').all<{ medium: Medium; total: number }>(),
   ])
+  const ids = orderGalleryPhotos(available.results, seed).slice(offset, offset + pageSize)
+  const photos = new Map<string, Photo>()
+  if (ids.length) {
+    const placeholders = ids.map(() => '?').join(', ')
+    const { results } = await database.prepare(`SELECT * FROM photos WHERE ${visible} AND id IN (${placeholders})`)
+      .bind(...filter, ...ids).all<PhotoRow>()
+    for (const row of results) photos.set(row.id, serialize(row, false))
+  }
   const counts = { film: 0, digital: 0, iphone: 0 }
   for (const { medium, total } of totals.results) counts[medium] = total
   return json({
     counts,
-    photos: page.results.slice(0, pageSize).map((row) => serialize(row, false)),
-    nextOffset: page.results.length > pageSize ? offset + pageSize : null,
+    photos: ids.map((id) => photos.get(id)).filter((photo) => photo !== undefined),
+    nextOffset: offset + pageSize < available.results.length ? offset + pageSize : null,
   } satisfies GalleryPage)
 }
 

@@ -207,7 +207,7 @@ export default function Curator() {
                 </label>
                 {field('date', 'Date taken', 'date')}
               </div>
-              <label>Display order <small>Optional. Lower numbers appear first.</small>
+              <label>Display order <small>Optional. 1 is the first slot. Leave blank to shuffle.</small>
                 <input type="number" min={1} max={99999} step={1} value={details.position ?? ''}
                   onChange={(event) => setEdits({ ...edits, position: event.target.value ? event.target.valueAsNumber : null })} />
               </label>

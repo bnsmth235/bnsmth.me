@@ -3,6 +3,7 @@ import { requestPhotos } from './api'
 import { imageLimits, media, mediumLabels } from './photos'
 import type { GalleryPage, Medium, Photo } from './photos'
 import PhotoViewer from './PhotoViewer'
+import { useGalleryMotion } from './useGalleryMotion'
 
 const filters = ['all', ...media] as const
 
@@ -22,8 +23,10 @@ export default function Gallery() {
   const [attempt, setAttempt] = useState(0)
   const [filter, setFilter] = useState<Medium | 'all'>('all')
   const [selected, setSelected] = useState<number | null>(null)
+  const [seed] = useState(() => crypto.getRandomValues(new Uint32Array(1))[0])
   const activeRequest = useRef<AbortController | null>(null)
-  const galleryPath = filter === 'all' ? '/photos?' : `/photos?medium=${filter}&`
+  const grid = useGalleryMotion(photos, selected !== null)
+  const galleryPath = `/photos?seed=${seed}${filter === 'all' ? '' : `&medium=${filter}`}`
 
   useEffect(() => {
     const controller = new AbortController()
@@ -48,7 +51,7 @@ export default function Gallery() {
     if (nextOffset === null || moreStatus === 'loading' || !signal) return
     setMoreStatus('loading')
     try {
-      const data = await requestPhotos<GalleryPage>(`${galleryPath}offset=${nextOffset}`, { signal })
+      const data = await requestPhotos<GalleryPage>(`${galleryPath}&offset=${nextOffset}`, { signal })
       if (signal.aborted) return
       const existing = new Set(photos.map((photo) => photo.id))
       const next = data.photos.filter((photo) => !existing.has(photo.id))
@@ -104,7 +107,7 @@ export default function Gallery() {
         )}
         {photos.length > 0 && (
           <>
-            <div className="gallery-grid">
+            <div className="gallery-grid" ref={grid}>
               {photos.map((photo, index) => (
                 <figure className="gallery-plate" key={photo.id}>
                   <button type="button" className="plate-image" aria-label={`Enlarge ${photo.title}`} aria-haspopup="dialog" onClick={() => setSelected(index)}>
