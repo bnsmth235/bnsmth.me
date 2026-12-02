@@ -6,7 +6,7 @@ import arrow from "../../assets/up right.png";
 
 const SecondaryNav: React.FC = () => {
   return (
-    <div className="absolute bottom-5 left-1/2 transform -translate-x-1/2 w-auto max-w-xs py-2 bg-transparent z-10">
+    <div className="home-actions w-auto max-w-xs py-2 bg-transparent z-10">
       <nav className="justify-items-center">
         <div className="w-full rounded-4xl bg-white/30 backdrop-blur-lg px-2 py-1.5 mx-auto">
           <ul className="flex flex-col md:flex-row justify-between">

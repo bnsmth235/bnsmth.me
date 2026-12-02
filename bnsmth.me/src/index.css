@@ -138,6 +138,25 @@
   display: none;
 }
 
+@media (min-width: 925px) {
+  #home .home-title {
+    position: absolute;
+    top: 31.25%;
+    transform: translateY(-43.75%);
+  }
+
+  #home .home-title > img:first-child {
+    transform: translate(3.75rem, -3rem);
+  }
+
+  #home .home-actions {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
 @media (width < 925px) {
   .App {
     --portfolio-ink: #152d45;
@@ -235,15 +254,8 @@
     background: radial-gradient(ellipse at 50% 42%, #e4f3fc 0%, #f5faff 47%, #fff 78%);
   }
 
-  #home .home-title,
-  #home > :has(> nav) {
-    position: relative;
-    inset: auto;
-    translate: none;
-    transform: none;
-  }
-
   #home .home-title {
+    position: relative;
     grid-area: title;
   }
 
@@ -267,7 +279,6 @@
     left: calc(50% + 2.1rem);
     width: 1.125rem;
     height: 1.125rem;
-    translate: none;
   }
 
   #home .home-title > img:last-child,
@@ -300,14 +311,14 @@
     display: contents;
   }
 
-  #home > .bottom-0 > div:has(> img:only-child) {
+  #home .home-portrait {
     grid-area: portrait;
     width: min(64vw, 17rem);
     margin-top: -2.25rem;
     pointer-events: none;
   }
 
-  #home > :has(> nav) {
+  #home .home-actions {
     grid-area: actions;
     padding: 0;
   }
@@ -788,7 +799,7 @@
     align-self: end;
   }
 
-  #home > .bottom-0 > div:has(> img:only-child) {
+  #home .home-portrait {
     width: min(100%, 18rem);
     margin-top: -0.75rem;
   }
