@@ -210,7 +210,7 @@ const Projects: React.FC = () => {
 
   return (
     <div className="w-full p-4 md:p-8 text-black">
-      <h2 className="text-3xl md:text-6xl font-bold mb-16 urbanist-bold ml-10">Let's take a look at my<br/><span className="text-[#69aadf]">Portfolio</span></h2>
+      <h2 className="text-3xl md:text-6xl font-bold mb-16 urbanist-bold ml-10"><span className="projects-heading-prefix">Let's take a look at my<br/></span><span className="text-[#69aadf]">Portfolio</span></h2>
       {isLoadingProjects ? (
         <p className="ml-10 text-lg italic text-gray-600">Loading public GitHub repositories...</p>
       ) : null}
@@ -228,7 +228,7 @@ const Projects: React.FC = () => {
               style={{ transform: `translateX(-${(currentPage - 1) * 100}%)` }}
             >
               {pagedProjects.map((pageProjects, pageIndex) => (
-                <div key={pageIndex} className="projects-slide">
+                <div key={pageIndex} className="projects-slide" inert={pageIndex !== currentPage - 1}>
                   <div className="projects-grid">
                     {pageProjects.map((project) => (
                       <div
@@ -247,17 +247,15 @@ const Projects: React.FC = () => {
                             />
                           </div>
 
-                          {project.source === "custom" ? (
-                            <div className="project-info project-info-overlay">
-                              <div>
-                                <h3 className="text-2xl font-semibold mb-2">{project.title}</h3>
-                                <p className="text-base italic">{project.description}</p>
-                              </div>
-                              <div className="project-link-container">
-                                <img src={rightIcon} alt="View Project" className="project-arrow" style={{ filter: "invert(100%)" }} />
-                              </div>
+                          <div className="project-info project-info-overlay">
+                            <div>
+                              <h3 className="text-2xl font-semibold mb-2">{project.title}</h3>
+                              <p className="text-base italic">{project.description}</p>
                             </div>
-                          ) : null}
+                            <div className="project-link-container">
+                              <img src={rightIcon} alt="View Project" className="project-arrow" style={{ filter: "invert(100%)" }} />
+                            </div>
+                          </div>
                         </a>
                       </div>
                     ))}
@@ -279,6 +277,7 @@ const Projects: React.FC = () => {
                 <img src={rightIcon} alt="" className="projects-nav-arrow projects-nav-arrow-left" />
               </button>
 
+              <output className="projects-page-count">Page {currentPage} of {totalPages}</output>
               <div className="projects-pagination-dots">
                 <span
                   className="projects-pagination-indicator"

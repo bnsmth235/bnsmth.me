@@ -130,3 +130,674 @@
   width: 24px;
   height: 24px;
 }
+
+.resume-job-meta,
+.card-back-title,
+.projects-page-count,
+.project-card-github .project-info {
+  display: none;
+}
+
+@media (width < 925px) {
+  .App {
+    --portfolio-ink: #152d45;
+    --portfolio-muted: #496176;
+    --portfolio-blue: #205d8a;
+    --portfolio-night: #102842;
+    --portfolio-gutter: clamp(1.125rem, 5vw, 2rem);
+    --portfolio-content: 44rem;
+    color: var(--portfolio-ink);
+  }
+
+  .App :is(.urbanist-light, .urbanist-medium, .urbanist-bold) {
+    font-family: "Urbanist", system-ui, sans-serif;
+  }
+
+  .App :is(.nunito-sans-normal, .nunito-sans-medium, .nunito-sans-bold) {
+    font-family: "Nunito Sans", system-ui, sans-serif;
+  }
+
+  .App > .fixed {
+    padding: 0.5rem 0.625rem 0;
+  }
+
+  .App > .fixed nav {
+    max-width: 36rem;
+  }
+
+  .App > .fixed nav > div {
+    margin: 0;
+    padding: 0.25rem;
+    background: #10243a;
+    box-shadow: 0 4px 16px rgb(12 33 53 / 16%);
+  }
+
+  .App > .fixed ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .App > .fixed li {
+    margin: 0;
+  }
+
+  .App > .fixed button {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.25rem;
+    color: #ecf5ff;
+    font-size: clamp(0.75rem, 3.4vw, 0.9375rem);
+    font-weight: 750;
+    animation: none;
+  }
+
+  .App > .fixed :is(.active button, button:hover) {
+    background: #284e70;
+  }
+
+  .App > .fixed li:has(~ li:last-child .active) #projects-link button {
+    background: transparent;
+  }
+
+  .App > section {
+    min-height: auto;
+    padding: 4.75rem var(--portfolio-gutter) 2.75rem;
+  }
+
+  .App > .card-screen {
+    border-radius: 1.75rem;
+  }
+
+  .App > :is(#about, #contact) {
+    background-color: var(--portfolio-night);
+    background-blend-mode: soft-light;
+  }
+
+  #about .content-container > div > h2,
+  #resume h2.whitespace-nowrap,
+  #projects > div > h2,
+  #contact h1 {
+    margin: 0 0 1rem;
+    font-family: "Urbanist", sans-serif;
+    font-size: clamp(2rem, 8vw, 3.25rem);
+    font-weight: 850;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+
+  #home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "portrait" "actions" "experience" "recommendation";
+    justify-items: center;
+    gap: 1rem;
+    padding-top: 5.25rem;
+    background: radial-gradient(ellipse at 50% 42%, #e4f3fc 0%, #f5faff 47%, #fff 78%);
+  }
+
+  #home .home-title,
+  #home > :has(> nav) {
+    position: relative;
+    inset: auto;
+    translate: none;
+    transform: none;
+  }
+
+  #home .home-title {
+    grid-area: title;
+  }
+
+  #home .home-title > div {
+    position: static;
+    margin-bottom: 0.625rem;
+    border: 1px solid #c7dce9;
+    background: #f0f8fd;
+    color: var(--portfolio-blue);
+  }
+
+  #home .home-title > div > span {
+    padding: 0.25rem 0.875rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  #home .home-title > img:first-child {
+    position: absolute;
+    top: -0.375rem;
+    left: calc(50% + 2.1rem);
+    width: 1.125rem;
+    height: 1.125rem;
+    translate: none;
+  }
+
+  #home .home-title > img:last-child,
+  #home .home-title br,
+  #home .home-experience br {
+    display: none;
+  }
+
+  #home h1 {
+    font-size: clamp(3.1875rem, 14vw, 4.5rem);
+    font-weight: 850;
+    letter-spacing: -0.055em;
+  }
+
+  #home .home-name {
+    color: var(--portfolio-blue);
+    font: inherit;
+  }
+
+  #home .home-role {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: clamp(1.375rem, 5.7vw, 2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  #home > .bottom-0 {
+    display: contents;
+  }
+
+  #home > .bottom-0 > div:has(> img:only-child) {
+    grid-area: portrait;
+    width: min(64vw, 17rem);
+    margin-top: -2.25rem;
+    pointer-events: none;
+  }
+
+  #home > :has(> nav) {
+    grid-area: actions;
+    padding: 0;
+  }
+
+  #home nav > div {
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  #home nav ul {
+    flex-direction: row;
+    gap: 0.625rem;
+  }
+
+  #home nav li {
+    margin: 0;
+  }
+
+  #home nav button {
+    min-width: 7rem;
+    min-height: 2.875rem;
+    padding: 0.5rem 1.125rem;
+    border: 1px solid #b9cfdf;
+    background: #fff;
+    color: var(--portfolio-ink);
+    font-size: 0.9375rem;
+    animation: none;
+  }
+
+  #home nav li:last-child button {
+    border-color: var(--portfolio-blue);
+    background: var(--portfolio-blue);
+    color: #fff;
+  }
+
+  #home nav button:hover {
+    filter: brightness(0.95);
+  }
+
+  #home :is(.home-experience, .home-recommendation) {
+    width: 100%;
+    max-width: 28rem;
+  }
+
+  #home .home-experience {
+    grid-area: experience;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid #d3e1ec;
+    border-radius: 0.875rem;
+    background: #f8fcff;
+  }
+
+  #home .home-experience img {
+    height: 0.9375rem;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  #home .home-experience p {
+    font-style: normal;
+  }
+
+  #home .home-experience p > span {
+    display: block;
+    color: var(--portfolio-muted);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    white-space: normal;
+  }
+
+  #home .home-experience p > span:first-child {
+    color: var(--portfolio-ink);
+    font-size: 1rem;
+  }
+
+  #home .home-recommendation {
+    grid-area: recommendation;
+    display: grid;
+    grid-template-columns: 1.125rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.625rem;
+    padding: 0.25rem 0.25rem 0;
+    color: var(--portfolio-muted);
+  }
+
+  #home .home-recommendation img {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    opacity: 0.65;
+  }
+
+  #home .home-recommendation strong {
+    display: block;
+    margin-top: 0.1875rem;
+    color: var(--portfolio-ink);
+    font-size: 0.8125rem;
+    font-style: normal;
+  }
+
+  #about .about-section,
+  #resume > div,
+  #resume .about-section,
+  #projects > div,
+  #contact .contact {
+    width: 100%;
+    min-width: 0;
+    max-width: var(--portfolio-content);
+    padding: 0;
+  }
+
+  #about .content-container > div > p {
+    max-width: 58ch;
+    margin-bottom: 1.75rem;
+    color: #e0eaf3;
+    font-family: "Nunito Sans", sans-serif;
+    font-weight: 450;
+    line-height: 1.6;
+  }
+
+  #about .cards-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    max-width: none;
+    margin: 0;
+  }
+
+  #about .card {
+    --about-image-width: clamp(4.5rem, 24vw, 7rem);
+    min-height: 0;
+    height: auto;
+  }
+
+  #about .card-front {
+    display: none;
+  }
+
+  #about .card-back {
+    position: relative;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 6.5rem;
+    padding: 0.875rem 0.875rem 0.875rem calc(var(--about-image-width) + 0.875rem);
+    overflow: hidden;
+    border: 1px solid rgb(183 216 244 / 22%);
+    border-radius: 1rem;
+    background: #203e5a;
+    transform: none;
+  }
+
+  #about .card-back-img {
+    width: var(--about-image-width);
+    border-radius: 0;
+    filter: none;
+  }
+
+  #about .card-back-title {
+    display: block;
+    font-family: "Urbanist", sans-serif;
+    font-size: 1.1875rem;
+    font-weight: 850;
+    line-height: 1.2;
+  }
+
+  #about .card-back p {
+    color: #e0eaf3;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: left;
+  }
+
+  #about .card-back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0;
+    color: #c9e9ff;
+    font-size: 0.875rem;
+  }
+
+  #resume {
+    background: #f0f5fa;
+  }
+
+  #resume h2.whitespace-nowrap {
+    margin-bottom: 0;
+    white-space: normal;
+  }
+
+  #resume h2.whitespace-nowrap span,
+  #projects > div > h2 span {
+    color: var(--portfolio-ink);
+  }
+
+  #resume > div > :first-child {
+    margin-bottom: 1.375rem;
+  }
+
+  #resume .resume-heading-prefix,
+  #projects .projects-heading-prefix,
+  #resume .about-section > ul:first-of-type,
+  #resume .about-section > .relative {
+    display: none;
+  }
+
+  #resume .about-section {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.75rem;
+  }
+
+  #resume .about-section > :first-child {
+    width: auto;
+    margin: 0;
+    align-items: flex-start;
+  }
+
+  #resume .about-section > :first-child a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 3rem;
+    padding: 0.5rem 1rem 0.5rem 0.625rem;
+    border: 1px solid #cfdee9;
+    border-radius: 0.75rem;
+    background: #fff;
+  }
+
+  #resume .about-section > :first-child a span {
+    color: var(--portfolio-blue);
+    font-size: 0.9375rem;
+    font-weight: 800;
+  }
+
+  #resume .about-section > :first-child img {
+    width: 2rem;
+    height: 2.375rem;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid #dce7ef;
+    border-radius: 0.1875rem;
+  }
+
+  #resume .about-section > ul:last-child {
+    width: 100%;
+    gap: 1.375rem;
+    padding-inline-start: 1rem;
+    border-inline-start: 1px solid #afc9de;
+  }
+
+  #resume .about-section li {
+    position: relative;
+    gap: 0.375rem;
+    margin: 0;
+  }
+
+  #resume .about-section li::before {
+    position: absolute;
+    top: 0.49rem;
+    left: -1.3125rem;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: 50%;
+    background: var(--portfolio-blue);
+    content: "";
+  }
+
+  #resume .resume-job-meta {
+    display: block;
+    font-weight: 750;
+  }
+
+  #resume .resume-job-date {
+    display: block;
+    color: var(--portfolio-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  #resume .about-section li h4 {
+    color: #324d66;
+    line-height: 1.55;
+  }
+
+  #projects > div > :is(h2, p) {
+    margin-inline-start: 0;
+  }
+
+  #projects > div > p {
+    margin-bottom: 0.875rem;
+    color: var(--portfolio-muted);
+    font-size: 0.875rem;
+  }
+
+  #projects .projects-gallery {
+    width: 100%;
+    gap: 0.875rem;
+  }
+
+  #projects .projects-slide[inert] {
+    height: 0;
+  }
+
+  #projects .projects-grid {
+    gap: 0.875rem;
+  }
+
+  #projects .project-card {
+    min-width: 0;
+    border: 1px solid #d6e3ed;
+    border-radius: 1rem;
+    box-shadow: none;
+  }
+
+  #projects .project-card:hover {
+    transform: none;
+  }
+
+  #projects :is(.project-image-container, .project-image) {
+    border-radius: 0;
+  }
+
+  #projects .project-info {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem;
+    background: white;
+    color: var(--portfolio-ink);
+    overflow-wrap: anywhere;
+  }
+
+  #projects .project-info h3 {
+    margin-bottom: 0.25rem;
+    font-family: "Urbanist", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 850;
+  }
+
+  #projects .project-info p {
+    color: var(--portfolio-muted);
+    font-size: 0.875rem;
+    font-style: normal;
+    line-height: 1.5;
+  }
+
+  #projects .project-link-container {
+    display: grid;
+    place-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--portfolio-blue);
+  }
+
+  #projects .project-arrow {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  #projects .projects-pagination-dots {
+    display: none;
+  }
+
+  #projects .projects-pagination-controls {
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  #projects .projects-page-count {
+    display: block;
+    color: var(--portfolio-muted);
+    font-size: 0.875rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #projects .projects-page-button {
+    border: 1px solid #d1e0ec;
+    border-radius: 50%;
+    background: #f0f6fb;
+  }
+
+  #projects .projects-page-button:hover:not(:disabled) .projects-nav-arrow {
+    filter: none;
+  }
+
+  #contact {
+    height: auto;
+    min-height: 60vh;
+    border-radius: 1.75rem 1.75rem 0 0;
+  }
+
+  #contact .contact > .justify-between {
+    display: grid;
+    width: 100%;
+    gap: 1.25rem;
+    margin: 0;
+  }
+
+  #contact .contact > .justify-between > :first-child {
+    width: 100%;
+  }
+
+  #contact :is(hr, .navigation, .contact h2) {
+    display: none;
+  }
+
+  #contact .short-paragraph {
+    max-width: 54ch;
+    margin: 0;
+    color: #e0eaf3;
+    line-height: 1.6;
+  }
+
+  #contact .social-media-links {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  #contact .social-media-links a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+    border: 1px solid rgb(187 219 248 / 28%);
+    border-radius: 50%;
+    background: rgb(182 219 252 / 10%);
+  }
+
+  #contact .social-media-links img {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  #contact .contact-details {
+    height: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgb(187 219 248 / 28%);
+    color: #e0eaf3;
+    overflow-wrap: anywhere;
+  }
+
+  #contact .contact-item {
+    margin: 0;
+  }
+
+  #contact .contact-item a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: #c9e9ff;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (600px <= width < 925px) {
+  #home {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "title portrait" "actions portrait" "experience recommendation";
+    column-gap: 1.5rem;
+  }
+
+  #home .home-title {
+    align-self: end;
+  }
+
+  #home > .bottom-0 > div:has(> img:only-child) {
+    width: min(100%, 18rem);
+    margin-top: -0.75rem;
+  }
+
+  #home :is(.home-experience, .home-recommendation) {
+    align-self: center;
+  }
+
+  #about .cards-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

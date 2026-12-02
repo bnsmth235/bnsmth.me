@@ -26,6 +26,7 @@ const Card: React.FC<CardProps> = ({ frontImage, title, backText, backLink }) =>
       ) : <div className="card-front">{front}</div>}
       <div className="card-back">
         <img src={frontImage} alt="" className="card-back-img" />
+        <span className="card-back-title">{title}</span>
         <p>{backText}</p>
         {backLink && <a ref={linkRef} className="card-back-link" href={backLink.href}>{backLink.label}</a>}
       </div>

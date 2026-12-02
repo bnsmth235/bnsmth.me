@@ -38,7 +38,7 @@ const Resume: React.FC = () => {
     <div className="w-9/10 p-4 md:p-8 text-black">
       <div className="flex flex-col items-center justify-center mb-10">
         <h2 className="text-4xl md:text-6xl font-bold mb-5 w-full whitespace-nowrap">
-          My <span className="text-[#69aadf]">Work Experience</span>
+          <span className="resume-heading-prefix">My </span><span className="text-[#69aadf]">Work Experience</span>
         </h2>
       </div>
       <div className="about-section p-4 h-full md:p-8 text-white flex flex-col md:flex-row items-center justify-center">
@@ -108,6 +108,9 @@ const Resume: React.FC = () => {
               >
                 {job.title}
               </h2>
+              <p className="resume-job-meta nunito-sans-normal text-sm text-[#023358]">
+                {job.company}<span className="resume-job-date">{job.date}</span>
+              </p>
               <h4
                 className="nunito-sans-normal text-sm md:text-base text-[#023358]"
                 style={{ fontSize: "clamp(0.9rem, 1.5vw, 1.2rem)" }}

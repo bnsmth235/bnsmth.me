@@ -65,10 +65,10 @@ const Contact: React.FC = () => {
           <h2 className="nunito-sans-medium text-[#69aadf]">Contact</h2>
           <div className="contact-details flex flex-col items-start h-full">
             <div className="contact-item mt-2">
-              <p>+1 (385) 539-0253</p>
+              <a href="tel:+13855390253">+1 (385) 539-0253</a>
             </div>
             <div className="contact-item flex items-center mt-2">
-              <p>benjaminsmith1@gmail.com</p>
+              <a href="mailto:benjaminsmith1@gmail.com">benjaminsmith1@gmail.com</a>
             </div>
             <div className="contact-item mt-2">
               <p>Provo, UT, USA</p>
