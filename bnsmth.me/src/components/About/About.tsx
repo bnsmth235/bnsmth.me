@@ -18,7 +18,8 @@ const About: React.FC = () => {
             <br/><br/>
             Outside of tech, I love traveling, exploring art, and taking photos of the places I visit. I’m a lifelong drummer, and growing up in Utah got me into canyoneering, hiking, backpacking, and mountain biking. I’ve also served as a 4-H State Ambassador, spent two years on a mission in Washington, D.C., and spent four months as a head teacher in Nicaragua.
           </p>
-          <div className="cards-container nunito-sans-medium">
+          <span className="cards-hint">Swipe to browse</span>
+          <ul className="cards-container nunito-sans-medium" aria-label="Interests">
             <Card 
               frontImage={workcard} 
               title="Work" 
@@ -40,7 +41,7 @@ const About: React.FC = () => {
               backText="Amateur photographer, capturing the beauty of the places I visit and the moments I experience."
               backLink={{ href: "/photography/", label: "View the gallery" }}
             />
-          </div>
+          </ul>
         </div>
       </div>
     </div>

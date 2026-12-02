@@ -132,7 +132,6 @@
 }
 
 .resume-job-meta,
-.card-back-title,
 .projects-page-count,
 .project-card-github .project-info {
   display: none;
@@ -313,8 +312,6 @@
 
   #home .home-portrait {
     grid-area: portrait;
-    width: min(64vw, 17rem);
-    margin-top: -2.25rem;
     pointer-events: none;
   }
 
@@ -442,69 +439,6 @@
     font-family: "Nunito Sans", sans-serif;
     font-weight: 450;
     line-height: 1.6;
-  }
-
-  #about .cards-container {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
-    max-width: none;
-    margin: 0;
-  }
-
-  #about .card {
-    --about-image-width: clamp(4.5rem, 24vw, 7rem);
-    min-height: 0;
-    height: auto;
-  }
-
-  #about .card-front {
-    display: none;
-  }
-
-  #about .card-back {
-    position: relative;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 0.25rem;
-    min-height: 6.5rem;
-    padding: 0.875rem 0.875rem 0.875rem calc(var(--about-image-width) + 0.875rem);
-    overflow: hidden;
-    border: 1px solid rgb(183 216 244 / 22%);
-    border-radius: 1rem;
-    background: #203e5a;
-    transform: none;
-  }
-
-  #about .card-back-img {
-    width: var(--about-image-width);
-    border-radius: 0;
-    filter: none;
-  }
-
-  #about .card-back-title {
-    display: block;
-    font-family: "Urbanist", sans-serif;
-    font-size: 1.1875rem;
-    font-weight: 850;
-    line-height: 1.2;
-  }
-
-  #about .card-back p {
-    color: #e0eaf3;
-    font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1.45;
-    text-align: left;
-  }
-
-  #about .card-back-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    margin: 0;
-    padding: 0;
-    color: #c9e9ff;
-    font-size: 0.875rem;
   }
 
   #resume {
@@ -788,6 +722,20 @@
   }
 }
 
+@media (width < 600px) {
+  #home .home-portrait {
+    width: calc(100% + 2 * var(--portfolio-gutter));
+    overflow: hidden;
+  }
+
+  #home .home-portrait img {
+    width: 106%;
+    max-width: none;
+    /* Trim the transparent space above the subject and crop the sides evenly. */
+    margin: -17% -3% 0;
+  }
+}
+
 @media (600px <= width < 925px) {
   #home {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -806,9 +754,5 @@
 
   #home :is(.home-experience, .home-recommendation) {
     align-self: center;
-  }
-
-  #about .cards-container {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
