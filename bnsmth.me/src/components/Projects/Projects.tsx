@@ -43,7 +43,7 @@ const customProjects: Project[] = [
     id: "contrackt",
     title: "Contrackt",
     description: "End-to-end solution for managing construction projects. Ask me for a demo!",
-    link: "https://www.moffatintel.com/",
+    link: "https://www.contrackt.it/",
     thumbnail: contracktThumbnail,
     source: "custom",
     order: 1,
